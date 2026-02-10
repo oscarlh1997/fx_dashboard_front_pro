@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FX Dashboard — PRO</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FX</div>
+      <div>
+        <h1>FX Dashboard — PRO</h1>
+        <p class="muted">Live SSE · Open Positions · Exports · Heatmap</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-refresh" class="btn primary">Actualizar</button>
+      <div class="toggle">
+        <input id="theme-toggle" type="checkbox" aria-label="Cambiar tema">
+        <label for="theme-toggle">Tema</label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="kpi card"><div class="kpi-label">Trades</div><div class="kpi-value" id="kpi-trades">—</div></div>
+      <div class="kpi card"><div class="kpi-label">Win Rate</div><div class="kpi-value" id="kpi-winrate">—</div></div>
+      <div class="kpi card"><div class="kpi-label">Profit Factor</div><div class="kpi-value" id="kpi-pf">—</div></div>
+      <div class="kpi card"><div class="kpi-label">Expectancy (Avg R)</div><div class="kpi-value" id="kpi-avgR">—</div></div>
+      <div class="kpi card"><div class="kpi-label">Sharpe</div><div class="kpi-value" id="kpi-sharpe">—</div></div>
+      <div class="kpi card"><div class="kpi-label">Max DD</div><div class="kpi-value" id="kpi-mdd">—</div></div>
+      <div class="kpi card"><div class="kpi-label">NAV</div><div class="kpi-value" id="kpi-nav">—</div></div>
+    </section>
+
+    <section class="charts grid">
+      <div class="card col-2">
+        <div class="card-title">Equity</div>
+        <img id="img-equity" src="/api/charts/equity.png" alt="Equity">
+      </div>
+      <div class="card">
+        <div class="card-title">Retornos mensuales</div>
+        <img id="img-monthly" src="/api/charts/monthly_returns.png" alt="Mensual">
+      </div>
+      <div class="card">
+        <div class="card-title">Distribución de R</div>
+        <img id="img-rhist" src="/api/charts/r_hist.png" alt="R hist">
+      </div>
+    </section>
+
+    <section class="charts grid">
+      <div class="card col-2">
+        <div class="card-title">Heatmap de retornos mensuales</div>
+        <img id="img-heatmap" src="/api/charts/monthly_heatmap.png" alt="Heatmap mensual">
+      </div>
+      <div class="card">
+        <div class="card-title">Retorno medio por día de la semana</div>
+        <img id="img-wday" src="/api/charts/weekday_returns.png" alt="Weekday returns">
+      </div>
+      <div class="card">
+        <div class="card-title">Retornos semanales</div>
+        <img id="img-weekly" src="/api/charts/weekly_returns.png" alt="Weekly returns">
+      </div>
+    </section>
+
+    <section class="grid two-col">
+      <div class="card">
+        <div class="card-title">Rendimiento por par</div>
+        <ul id="list-bypair" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Señales recientes</div>
+        <ul id="list-signals" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Órdenes recientes</div>
+        <ul id="list-orders" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Fills recientes</div>
+        <ul id="list-fills" class="list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Posiciones abiertas (OANDA)</div>
+      <div id="openpos-note" class="muted">Si no ves datos, define OANDA_TOKEN / OANDA_ACCOUNT / OANDA_ENV.</div>
+      <div class="table-wrap">
+        <table id="tbl-openpos" class="table">
+          <thead>
+            <tr><th>ID</th><th>Instrumento</th><th>Lado</th><th>Unidades</th><th>@Entrada</th><th>Unrealized P&L</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Trades</div>
+      <div class="filters">
+        <input id="f-pair" placeholder="Par (EURUSD)" class="input">
+        <select id="f-side" class="input">
+          <option value="">Lado (—)</option>
+          <option value="long">long</option>
+          <option value="short">short</option>
+        </select>
+        <input id="f-start" type="date" class="input">
+        <input id="f-end" type="date" class="input">
+        <button id="btn-apply" class="btn">Filtrar</button>
+        <a id="btn-export" class="btn" href="#">Descargar CSV</a>
+      </div>
+      <div class="table-wrap">
+        <table id="tbl-trades" class="table">
+          <thead>
+            <tr>
+              <th>Entrada</th><th>Salida</th><th>Par</th><th>Lado</th><th>Unidades</th>
+              <th>@Entrada</th><th>@Salida</th><th>SL</th><th>TP</th><th>PNL (USD)</th><th>R</th><th>Días</th><th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="muted">FX Dashboard — PRO · SSE · OANDA</div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
